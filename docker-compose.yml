@@ -1,0 +1,12 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile_inline: |
+        FROM rust:alpine
+        RUN apk add --no-cache build-base
+    working_dir: /app
+    volumes:
+      - ./:/app
+      - ./cache:/usr/local/cargo/registry
+    command: ['cargo', 'run']
